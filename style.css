@@ -6,6 +6,8 @@
     --text-light: #f5f3ef;
     --text-muted: #b3aea4;
     --border-subtle: rgba(201, 169, 110, 0.22);
+    --status-booked: #9e3b3b;
+    --status-pending: #c9a96e;
 }
 
 * {
@@ -20,6 +22,7 @@ body {
     color: var(--text-light);
     font-family: 'Montserrat', sans-serif;
     line-height: 1.65;
+    overflow-x: hidden;
 }
 
 h1, h2, h3, .logo {
@@ -90,7 +93,7 @@ nav ul li a:hover {
 .hero {
     min-height: 100vh;
     background: linear-gradient(rgba(10, 10, 10, 0.62), rgba(14, 14, 14, 0.96)),
-                url('WhatsApp\ Image\ 2026-12-21\ at\ 18.56.37.jpeg') center/cover no-repeat;
+                url('WhatsApp Image 2026-12-21 at 18.56.37.jpeg') center/cover no-repeat;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -442,7 +445,7 @@ footer {
     font-size: 0.84rem;
 }
 
-/* Modal */
+/* Modal Paket */
 .modal {
     display: none;
     position: fixed;
@@ -517,164 +520,7 @@ footer {
     color: var(--accent-gold);
 }
 
-/* Portfolio Filters & Lightbox */
-.portfolio-filters {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 36px;
-}
-
-.portfolio-filter-btn {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-muted);
-    padding: 10px 20px;
-    font-size: 0.78rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.25s ease;
-}
-
-.portfolio-filter-btn.active,
-.portfolio-filter-btn:hover {
-    background: var(--accent-gold);
-    color: var(--bg-dark);
-    border-color: var(--accent-gold);
-}
-
-.portfolio-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-}
-
-.portfolio-item {
-    position: relative;
-    background: var(--bg-card);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    overflow: hidden;
-    aspect-ratio: 4 / 3;
-    cursor: pointer;
-}
-
-.portfolio-item.hidden {
-    display: none;
-}
-
-.portfolio-item img,
-.portfolio-item video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.45s ease;
-}
-
-.portfolio-item:hover img,
-.portfolio-item:hover video {
-    transform: scale(1.06);
-}
-
-.video-badge {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    background: rgba(14, 14, 14, 0.85);
-    color: var(--accent-gold);
-    border: 1px solid var(--border-subtle);
-    padding: 5px 10px;
-    font-size: 0.72rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-.portfolio-caption {
-    position: absolute;
-    inset: auto 0 0 0;
-    padding: 28px 16px 14px;
-    background: linear-gradient(transparent, rgba(10, 10, 10, 0.92));
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
-.portfolio-caption span {
-    color: var(--accent-gold);
-    font-size: 0.7rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-}
-
-.portfolio-caption strong {
-    font-size: 0.92rem;
-    font-weight: 500;
-}
-
-.media-lightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.9);
-    z-index: 2500;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.media-lightbox.open {
-    display: flex;
-}
-
-.media-lightbox-box {
-    position: relative;
-    width: 100%;
-    max-width: 920px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--accent-gold);
-    padding: 20px;
-}
-
-.media-lightbox-close {
-    position: absolute;
-    top: 10px;
-    right: 14px;
-    background: none;
-    border: none;
-    color: var(--accent-gold);
-    font-size: 2rem;
-    cursor: pointer;
-    z-index: 2;
-}
-
-.media-lightbox-stage {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #050505;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.media-lightbox-stage img,
-.media-lightbox-stage video,
-.media-lightbox-stage iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    object-fit: contain;
-}
-
-.media-lightbox-caption {
-    margin-top: 12px;
-    color: var(--text-muted);
-    font-size: 0.88rem;
-}
-
-/* Portofolio Foto */
+/* Portofolio Foto & Video Responsif */
 .foto-filter {
     display: flex;
     justify-content: center;
@@ -704,12 +550,14 @@ footer {
 
 .foto-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 18px;
+    width: 100%;
 }
 
 .foto-card {
     position: relative;
+    width: 100%;
     background: var(--bg-card);
     border: 1px solid rgba(255, 255, 255, 0.08);
     overflow: hidden;
@@ -723,10 +571,11 @@ footer {
 
 .foto-card img,
 .foto-card video {
+    display: block;
     width: 100%;
     height: 100%;
+    max-width: 100%;
     object-fit: cover;
-    display: block;
     transition: transform 0.4s ease;
 }
 
@@ -760,7 +609,9 @@ footer {
     font-weight: 500;
 }
 
-.foto-lightbox {
+/* Lightbox Foto & Video */
+.foto-lightbox,
+.media-lightbox {
     display: none;
     position: fixed;
     inset: 0;
@@ -768,139 +619,76 @@ footer {
     z-index: 2600;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: 16px;
 }
 
-.foto-lightbox.open {
+.foto-lightbox.open,
+.media-lightbox.open {
     display: flex;
 }
 
 .foto-lightbox-inner {
     position: relative;
-    max-width: 860px;
     width: 100%;
-    text-align: center;
+    max-width: min(92vw, 920px);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
 }
 
-.foto-lightbox-inner img {
+#foto-lightbox-stage,
+.foto-lightbox-stage,
+.media-lightbox-stage {
+    width: 100%;
+    max-height: 80vh;
+    background: #060606;
+    border: 1px solid var(--accent-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#foto-lightbox-stage img,
+#foto-lightbox-stage video,
+.foto-lightbox-stage img,
+.foto-lightbox-stage video,
+.media-lightbox-stage img,
+.media-lightbox-stage video,
+.media-lightbox-stage iframe {
+    width: auto;
+    height: auto;
     max-width: 100%;
     max-height: 80vh;
+    border: 0;
     object-fit: contain;
-    border: 1px solid var(--accent-gold);
 }
 
-.foto-lightbox-close {
+.foto-lightbox-close,
+.media-lightbox-close {
     position: absolute;
-    top: -38px;
+    top: -40px;
     right: 0;
     background: none;
     border: none;
     color: var(--accent-gold);
     font-size: 2.2rem;
-    cursor: pointer;
-}
-
-#foto-lightbox-caption {
-    margin-top: 10px;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-}
-
-.foto-lightbox-stage {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #060606;
-    border: 1px solid var(--accent-gold);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.foto-lightbox-stage video,
-.foto-lightbox-stage img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-/* Lightbox Video NARAKALA */
-#video-lightbox.foto-lightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.92);
-    z-index: 2700;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-#video-lightbox.foto-lightbox.open {
-    display: flex;
-}
-
-#video-lightbox .foto-lightbox-inner {
-    position: relative;
-    width: 100%;
-    max-width: 920px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--accent-gold);
-    padding: 20px;
-}
-
-#video-lightbox .foto-lightbox-close {
-    position: absolute;
-    top: -42px;
-    right: 0;
-    background: none;
-    border: none;
-    color: var(--accent-gold);
-    font-size: 2.3rem;
     line-height: 1;
     cursor: pointer;
+    z-index: 2;
 }
 
-#video-stage {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #060606;
-    border: 1px solid var(--border-subtle);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-#video-stage video,
-#video-stage iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    object-fit: contain;
-}
-
-#video-caption {
-    margin-top: 12px;
+#foto-lightbox-caption,
+.media-lightbox-caption {
+    color: var(--text-muted);
+    font-size: 0.9rem;
     text-align: center;
-    color: var(--accent-gold);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.05rem;
-    letter-spacing: 1px;
 }
 
-@media (max-width: 680px) {
-    #video-lightbox .foto-lightbox-inner {
-        padding: 12px;
-    }
-
-    #video-lightbox .foto-lightbox-close {
-        top: -36px;
-        font-size: 2rem;
-    }
-}
-
-/* Tombol Instagram di Bagian Kontak */
+/* Tombol Instagram */
 .btn-ig {
     display: inline-flex;
     align-items: center;
@@ -979,8 +767,8 @@ footer {
 }
 
 .dot-available { background: #3b7a57; }
-.dot-booked { background: #8f3b3b; }
-.dot-pending { background: var(--accent-gold); }
+.dot-booked { background: var(--status-booked); }
+.dot-pending { background: var(--status-pending); }
 
 .calendar-weekdays,
 .calendar-grid {
@@ -1019,7 +807,7 @@ footer {
 }
 
 .cal-day.is-booked {
-    background: rgba(143, 59, 59, 0.25);
+    background: rgba(158, 59, 59, 0.25);
     border-color: rgba(214, 102, 102, 0.5);
     color: #f2b8b8;
 }
@@ -1053,7 +841,7 @@ footer {
     font-size: 0.88rem;
 }
 
-/* Panel Jadwal Jam di Bawah Kalender */
+/* Panel Jadwal Jam + Manual / Picker + Chip */
 .jam-box {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
@@ -1080,42 +868,113 @@ footer {
 
 .jam-list {
     display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.jam-mode-bar,
+.jam-presets-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.jam-mode-btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-subtle);
+    padding: 6px 12px;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.jam-mode-btn.active {
+    background: var(--accent-gold);
+    color: var(--bg-dark);
+    border-color: var(--accent-gold);
+    font-weight: 600;
+}
+
+.jam-range-wrap {
+    display: flex;
     flex-wrap: wrap;
     gap: 10px;
+    align-items: flex-end;
 }
 
-.jam-btn {
-    padding: 10px 16px;
+.jam-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+.jam-input-24h,
+.jam-duration-select {
     background: var(--bg-elevated);
-    border: 1px solid rgba(255, 255, 255, 0.14);
     color: var(--text-light);
-    font-size: 0.84rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 0.88rem;
+    font-family: 'Montserrat', sans-serif;
+    min-width: 115px;
 }
 
-.jam-btn:hover:not(:disabled) {
+.jam-input-24h:focus,
+.jam-duration-select:focus {
+    outline: none;
     border-color: var(--accent-gold);
-    transform: translateY(-2px);
 }
 
-.jam-btn.booked {
-    background: rgba(143, 59, 59, 0.25);
-    border-color: rgba(214, 102, 102, 0.5);
-    color: #f2b8b8;
-    cursor: not-allowed;
+.jam-sep {
+    color: var(--accent-gold);
+    font-weight: 600;
+    padding-bottom: 10px;
 }
 
-.jam-btn.pending {
+.jam-chip-btn {
+    background: var(--bg-elevated);
+    color: var(--text-light);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.jam-chip-btn:hover {
     border-color: var(--accent-gold);
     color: var(--accent-gold);
 }
 
-.jam-btn.selected {
-    border-color: var(--accent-gold);
-    background: var(--accent-gold);
-    color: var(--bg-dark);
-    font-weight: 600;
+.jam-chip-btn.is-booked {
+    border-color: var(--status-booked);
+    background: rgba(158, 59, 59, 0.25);
+    color: #f2b8b8;
+}
+
+.jam-chip-btn.is-pending {
+    border-color: var(--status-pending);
+    background: rgba(201, 169, 110, 0.22);
+    color: var(--accent-gold);
+}
+
+.jam-conflict-note {
+    font-size: 0.84rem;
+    color: #f2b8b8;
+}
+
+.jam-conflict-note.is-pending {
+    color: var(--accent-gold);
+}
+
+.jam-conflict-note.is-ok {
+    color: #9be2b0;
 }
 
 .jam-selected-bar {
@@ -1162,7 +1021,12 @@ footer {
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
+    .foto-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
     .calendar-card,
     .jam-box {
         padding: 18px 14px;
@@ -1176,43 +1040,18 @@ footer {
     .cal-day {
         font-size: 0.78rem;
     }
-}
 
-.jam-range-wrap {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    margin-bottom: 12px;
-}
+    .jam-range-wrap {
+        flex-direction: column;
+        align-items: stretch;
+    }
 
-.jam-field {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 0.76rem;
-    color: var(--text-muted);
-}
+    .jam-sep {
+        display: none;
+    }
 
-.jam-input-24h,
-.jam-duration-select {
-    background: var(--bg-elevated);
-    color: var(--text-light);
-    border: 1px solid var(--border-subtle);
-    padding: 10px 12px;
-    font-size: 0.9rem;
-    font-family: 'Montserrat', sans-serif;
-}
-
-.jam-input-24h:focus,
-.jam-duration-select:focus {
-    outline: none;
-    border-color: var(--accent-gold);
-}
-
-.jam-sep {
-    color: var(--accent-gold);
-    font-weight: 600;
-    align-self: flex-end;
-    padding-bottom: 10px;
+    .jam-input-24h,
+    .jam-duration-select {
+        width: 100%;
+    }
 }
