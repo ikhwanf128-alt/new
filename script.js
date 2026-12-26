@@ -703,7 +703,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     jamSelectedText.textContent = `Pilihan klien: ${iso} · Jam ${rentangLabel} (${status})`;
                     jamWaBtn.href = buildWaUrl(
                         waPrimary,
-                        `Haayy NARAKALA, saya ingin booking tanggal ${iso} jam ${rentangLabel} (status: ${status}).`
+                        `Halo NARAKALA, saya ingin booking tanggal ${iso} jam ${rentangLabel} (status: ${status}).`
                     );
                     jamSelectedBar.hidden = false;
                 }
