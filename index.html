@@ -4,10 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NARAKALA — Stories Beyond Time (2027)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <!-- Musik Latar -->
+    <audio id="bg-music" loop preload="metadata">
+        <source src="1229.mp3.mp3" type="audio/mpeg">
+    </audio>
+
+    <button type="button" id="music-toggle" class="music-btn hidden" aria-label="Putar atau jeda musik">
+        ♫ Musik: On
+    </button>
 
     <header id="site-header">
         <a href="#" class="logo">NARAKALA</a>
@@ -181,6 +192,7 @@
                 </div>
             </div>
         </section>
+
         <section id="lokasi">
             <div class="section-title">
                 <span>Lokasi Studio</span>
@@ -204,7 +216,6 @@
                 </div>
             </div>
         </section>
-
 
         <section id="kontak">
             <div class="contact-box">
