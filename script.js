@@ -295,7 +295,53 @@ document.addEventListener('DOMContentLoaded', () => {
     if (waLink2) waLink2.href = buildWaUrl(waSecondary, defaultMsg);
     if (igLink) igLink.href = instagram;
 
-    // 3. Layanan
+    // 3. Musik Latar & Tombol Kontrol
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('music-toggle');
+    let musicStartedByUser = false;
+
+    function syncMusicButton() {
+        if (!musicToggle || !bgMusic) return;
+        const isPlaying = !bgMusic.paused;
+        musicToggle.textContent = isPlaying ? '♫ Musik: On' : '♫ Musik: Off';
+        musicToggle.classList.toggle('muted', !isPlaying);
+    }
+
+    function tryPlayMusic() {
+        if (!bgMusic) return;
+        bgMusic.play().then(() => {
+            musicStartedByUser = true;
+            if (musicToggle) musicToggle.classList.remove('hidden');
+            syncMusicButton();
+        }).catch(() => {
+            if (musicToggle) {
+                musicToggle.classList.remove('hidden');
+                syncMusicButton();
+            }
+        });
+    }
+
+    if (musicToggle && bgMusic) {
+        musicToggle.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                tryPlayMusic();
+            } else {
+                bgMusic.pause();
+                syncMusicButton();
+            }
+        });
+
+        bgMusic.addEventListener('play', syncMusicButton);
+        bgMusic.addEventListener('pause', syncMusicButton);
+
+        document.addEventListener('pointerdown', () => {
+            if (!musicStartedByUser && bgMusic.paused) {
+                tryPlayMusic();
+            }
+        }, { once: true });
+    }
+
+    // 4. Layanan
     const servicesGrid = document.getElementById('services-grid');
     if (servicesGrid) {
         servicesGrid.innerHTML = NARAKALA_DATA.services.map((item) => `
@@ -307,7 +353,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `).join('');
     }
 
-    // 4. Pricelist & Modal Paket
+    // 5. Pricelist & Modal Paket
     const pricelistGrid = document.getElementById('pricelist-grid');
     const tabButtons = document.querySelectorAll('.tab-btn');
     const modal = document.getElementById('booking-modal');
@@ -381,14 +427,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     renderPackages('wedding');
 
-    // 5. Filter & Lightbox Portofolio
+    // 6. Filter & Lightbox Portofolio
     const fotoFilterBtns = document.querySelectorAll('.foto-filter-btn');
     const fotoCards = document.querySelectorAll('.foto-card');
     const fotoLightbox = document.getElementById('foto-lightbox');
     const fotoLightboxInner = fotoLightbox ? fotoLightbox.querySelector('.foto-lightbox-inner') : null;
     const fotoLightboxCaption = document.getElementById('foto-lightbox-caption');
     const closeFotoLightbox = document.getElementById('close-foto-lightbox');
-    const bgMusic = document.getElementById('bg-music');
 
     let fotoLightboxStage = document.getElementById('foto-lightbox-stage');
     if (fotoLightboxInner && !fotoLightboxStage) {
@@ -485,7 +530,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 6. Kalender Jadwal + Rentang Jam Bebas 24 Jam (Mengikuti Pilihan Klien)
+    // 7. Kalender Jadwal + Rentang Jam Bebas 24 Jam
     const calGrid = document.getElementById('calendar-grid');
     const calLabel = document.getElementById('cal-month-label');
     const calPrev = document.getElementById('cal-prev');
@@ -535,7 +580,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
         }
 
-        let clientSchedule = {
+        const clientSchedule = {
             start: '08:00',
             end: addMinutes24('08:00', sessionDurationMinutes),
             endManual: false,
@@ -703,7 +748,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     jamSelectedText.textContent = `Pilihan klien: ${iso} · Jam ${rentangLabel} (${status})`;
                     jamWaBtn.href = buildWaUrl(
                         waPrimary,
-                        `Halo NARAKALA, saya ingin booking tanggal ${iso} jam ${rentangLabel} (status: ${status}).`
+                        `Haayy NARAKALA, saya ingin booking tanggal ${iso} jam ${rentangLabel} (status: ${status}).`
                     );
                     jamSelectedBar.hidden = false;
                 }
@@ -739,14 +784,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             applyBtn.addEventListener('click', applyRange);
 
-            rangeWrap.appendChild(startField);
-            rangeWrap.appendChild(sep);
-            rangeWrap.appendChild(endField);
-            rangeWrap.appendChild(durField);
-            rangeWrap.appendChild(applyBtn);
-
-            jamList.appendChild(rangeWrap);
-            jamList.appendChild(noteEl);
+            rangeWrap.append(startField, sep, endField, durField, applyBtn);
+            jamList.append(rangeWrap, noteEl);
 
             const busySlots = slots.filter((s) => s.status !== 'available');
             if (busySlots.length > 0 || dayOverall !== 'available') {
@@ -786,26 +825,31 @@ document.addEventListener('DOMContentLoaded', () => {
             const firstDay = new Date(viewYear, viewMonth, 1).getDay();
             const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
 
-            for (let i = 0; i < firstDay; i++) {
+            for (let i = 0; i < firstDay; i += 1) {
                 const emptyCell = document.createElement('div');
                 emptyCell.className = 'cal-day empty';
+                emptyCell.setAttribute('aria-hidden', 'true');
                 calGrid.appendChild(emptyCell);
             }
 
-            for (let day = 1; day <= daysInMonth; day++) {
+            for (let day = 1; day <= daysInMonth; day += 1) {
                 const iso = formatIso(viewYear, viewMonth, day);
-                const status = getDayOverallStatus(iso);
+                const overall = getDayOverallStatus(iso);
 
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = `cal-day is-${status}${selectedIso === iso ? ' is-selected' : ''}`;
+                btn.className = 'cal-day';
                 btn.textContent = String(day);
-                btn.setAttribute('aria-label', `${iso}, ${status}`);
+                btn.setAttribute('aria-label', `${iso} - ${overall}`);
+
+                if (overall === 'booked') btn.classList.add('is-booked');
+                if (overall === 'pending') btn.classList.add('is-pending');
+                if (iso === selectedIso) btn.classList.add('is-selected');
 
                 btn.addEventListener('click', () => {
                     selectedIso = iso;
                     renderCalendar();
-                    updateSelectedInfo(iso, status);
+                    updateSelectedInfo(iso, overall);
                     renderJamPanel(iso);
                 });
 
@@ -814,21 +858,29 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         calPrev.addEventListener('click', () => {
-            viewMonth--;
-            if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+            viewMonth -= 1;
+            if (viewMonth < 0) {
+                viewMonth = 11;
+                viewYear -= 1;
+            }
             renderCalendar();
         });
 
         calNext.addEventListener('click', () => {
-            viewMonth++;
-            if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+            viewMonth += 1;
+            if (viewMonth > 11) {
+                viewMonth = 0;
+                viewYear += 1;
+            }
             renderCalendar();
         });
 
-        fetch('./jadwal.json', { cache: 'no-store' })
+        fetch('jadwal.json', { cache: 'no-store' })
             .then((res) => (res.ok ? res.json() : {}))
             .then((data) => {
-                scheduleStatus = data && typeof data === 'object' ? data : {};
+                if (data && typeof data === 'object') {
+                    scheduleStatus = data;
+                }
             })
             .catch(() => {
                 scheduleStatus = {};
